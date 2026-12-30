@@ -12,6 +12,15 @@ export type LoteServiceType = {
   reservedDate?: string;
 };
 
+export type ContractRules = {
+  interval?: number;
+  dueDay?: number;
+  noReadjust?: boolean;
+  deferredMonths?: number;
+  balance?: number;
+  surcharges?: { amount: number; from: number; to?: number }[];
+};
+
 export type ClientsServiceType = {
   id: string;
   name: string;
@@ -32,6 +41,7 @@ export type ClientsServiceType = {
   entrance?: number;
   obs?: string;
   status: boolean;
+  rules?: ContractRules | null;
 };
 
 export type PhotosServiceType = {

@@ -21,6 +21,23 @@ model Lotes {
   reservedDate       String?
 }
 
+// Valor somado às parcelas de "from" até "to" (sem "to": até a última)
+type ContractSurcharge {
+  amount Float
+  from   Int
+  to     Int?
+}
+
+// Particularidades do contrato. Sem elas: parcelas mensais, com reajuste anual.
+type ContractRules {
+  interval       Int? // meses entre as parcelas
+  dueDay         Int? // novo dia de vencimento, no mesmo mês de antes
+  noReadjust     Boolean?
+  deferredMonths Int? // meses que as parcelas foram adiadas por acordo
+  balance        Float? // saldo avulso: positivo é dívida do cliente, negativo é crédito
+  surcharges     ContractSurcharge[]
+}
+
 model Clients {
   id              String   @id @default(auto()) @map("_id") @db.ObjectId
   name            String
@@ -41,6 +58,7 @@ model Clients {
   entrance        Float?
   obs             String?
   status          Boolean? @default(true)
+  rules           ContractRules?
 }
 
 model Photos {

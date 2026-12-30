@@ -1,4 +1,5 @@
 import prismaClient from "../../prisma";
+import { ContractRules } from "../../types";
 
 interface UpdateClientsServiceInterface {
   id: string;
@@ -20,6 +21,7 @@ interface UpdateClientsServiceInterface {
   entrance?: number;
   obs?: string;
   status: boolean;
+  rules?: ContractRules | null;
 }
 
 class UpdateClientsService {
@@ -61,6 +63,7 @@ class UpdateClientsService {
         entrance: props.entrance,
         obs: props.obs,
         status: props.status,
+        rules: props.rules,
       },
     });
     return updateClient;
