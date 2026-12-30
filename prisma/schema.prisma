@@ -23,9 +23,10 @@ model Lotes {
 
 // Valor somado às parcelas de "from" até "to" (sem "to": até a última)
 type ContractSurcharge {
-  amount Float
-  from   Int
-  to     Int?
+  amount   Float
+  from     Int
+  to       Int?
+  readjust Boolean? // sobe 5% a cada 12 parcelas
 }
 
 // Particularidades do contrato. Sem elas: parcelas mensais, com reajuste anual.

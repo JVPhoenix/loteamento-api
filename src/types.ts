@@ -18,7 +18,7 @@ export type ContractRules = {
   noReadjust?: boolean;
   deferredMonths?: number;
   balance?: number;
-  surcharges?: { amount: number; from: number; to?: number }[];
+  surcharges?: { amount: number; from: number; to?: number; readjust?: boolean }[];
 };
 
 export type ClientsServiceType = {
