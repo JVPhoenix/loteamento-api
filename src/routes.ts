@@ -15,6 +15,7 @@ import GetClientsRequestController from "./controllers/clientsRequest-controller
 import CreateClientsRequestController from "./controllers/clientsRequest-controllers/CreateClientsRequestController";
 import DeleteClientsRequestController from "./controllers/clientsRequest-controllers/DeleteClientsRequestController";
 import UpdateClientRequestController from "./controllers/clientsRequest-controllers/UpdateClientsRequestController";
+import CreateSaleController from "./controllers/sales-controllers/CreateSaleController";
 
 export async function routes(fastify: FastifyInstance, options: FastifyPluginOptions) {
   // ------- LOTES ROUTES
@@ -51,6 +52,12 @@ export async function routes(fastify: FastifyInstance, options: FastifyPluginOpt
 
   fastify.put("/clientsData", async (request: FastifyRequest, reply: FastifyReply) => {
     return new UpdateClientController().handle(request, reply);
+  });
+
+  // ------ SALES ROUTES
+
+  fastify.post("/salesData", async (request: FastifyRequest, reply: FastifyReply) => {
+    return new CreateSaleController().handle(request, reply);
   });
 
   // ------ PHOTOS ROUTES

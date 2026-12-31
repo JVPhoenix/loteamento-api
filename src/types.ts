@@ -44,6 +44,15 @@ export type ClientsServiceType = {
   rules?: ContractRules | null;
 };
 
+export type SaleServiceType = {
+  loteIds: string[];
+  soldBy?: string;
+  // Sem "price", vale a soma dos lotes
+  client: Omit<ClientsServiceType, "id" | "phase" | "lote" | "dimension" | "price" | "paymentList" | "status"> & {
+    price?: number;
+  };
+};
+
 export type PhotosServiceType = {
   id: string;
   value: number;

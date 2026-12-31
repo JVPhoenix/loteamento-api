@@ -1,10 +1,19 @@
 import fastify from "fastify";
+import { Prisma } from "@prisma/client";
 import { requireApiKey } from "./auth";
+import { SaleConflictError } from "./lotes";
 import { routes } from "./routes";
 
 const app = fastify({ logger: true });
 
+// Duas alterações do mesmo lote ao mesmo tempo: o banco cancela uma delas com este código
+const WRITE_CONFLICT = "P2034";
+
 app.setErrorHandler((error, request, reply) => {
+  if (error instanceof SaleConflictError) return reply.code(409).send({ message: error.message });
+  if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === WRITE_CONFLICT) {
+    return reply.code(409).send({ message: "O lote foi alterado por outra pessoa agora mesmo" });
+  }
   reply.code(400).send({ message: error.message });
 });
 
